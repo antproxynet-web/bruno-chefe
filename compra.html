@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página de Compra</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .product-card {
+      max-width: 400px;
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff2f00;
+      margin-bottom: 20px;
+    }
+
+    .buy-button {
+      display: inline-block;
+      padding: 14px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #000000;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff004c, #ffa600, #ff6200, #ff2f00);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .buy-button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="product-card">
+    <img src="background.jpg" alt="Produto">
+    <div class="product-info">
+      <h1>Pipoca de Churrasco</h1>
+      <p>Experimente o sabor irresistível da pipoca temperada com gostinho de churrasco.</p>
+      <div class="price">R$ 9,99</div>
+      <a href="https://www.instagram.com/bruno__chefe_?igsh=aTY4eXlmZjVvcmky" target="_blank" class="buy-button">FINALIZAR COMPRA</a>
+    </div>
+  </div>
+</body>
+</html>

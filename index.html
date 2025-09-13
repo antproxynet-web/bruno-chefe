@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site em Branco</title>
+  <style>
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .bg-root {
+      position: absolute;
+      inset: 0;
+      background-image: var(--bg-image, none);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background 300ms ease-in-out;
+      min-height: 100%;
+      min-width: 100%;
+    }
+
+    .no-image .bg-root {
+      background: linear-gradient(135deg, #e6eef9, #f7f7f7);
+    }
+
+    /* Botão Comprar */
+    .buy-button {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      padding: 40px 129px;
+      font-size: 30px;
+      font-weight: bold;
+      color: #ffffff;
+      border: none;
+      border-radius: 52px;
+      cursor: pointer;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ff004c, #ffa600, #ff6200, #ff2f00);
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      animation: pulseGradient 2s infinite;
+      box-shadow: 0 0 20px rgba(255, 0, 76, 0.5);
+    }
+
+    .buy-button:hover {
+      transform: translateX(-50%) scale(1.2);
+      opacity: 0.95;
+    }
+
+    /* Keyframes de pulso + gradiente + sombra */
+    @keyframes pulseGradient {
+      0% {
+        transform: translateX(-50%) scale(1);
+        background: linear-gradient(90deg, #ff004c, #ffa600, #ff6200, #ff2f00);
+        box-shadow: 0 0 20px rgba(255, 0, 76, 0.5);
+      }
+      25% {
+        transform: translateX(-50%) scale(1.05);
+        background: linear-gradient(90deg, #ff1a5c, #ffb233, #ff7422, #ff3f11);
+        box-shadow: 0 0 30px rgba(255, 26, 92, 0.6);
+      }
+      50% {
+        transform: translateX(-50%) scale(1.1);
+        background: linear-gradient(90deg, #ff004c, #ffa600, #ff6200, #ff2f00);
+        box-shadow: 0 0 40px rgba(255, 0, 76, 0.7);
+      }
+      75% {
+        transform: translateX(-50%) scale(1.05);
+        background: linear-gradient(90deg, #ff1a5c, #ffb233, #ff7422, #ff3f11);
+        box-shadow: 0 0 30px rgba(255, 26, 92, 0.6);
+      }
+      100% {
+        transform: translateX(-50%) scale(1);
+        background: linear-gradient(90deg, #ff004c, #ffa600, #ff6200, #ff2f00);
+        box-shadow: 0 0 20px rgba(255, 0, 76, 0.5);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="no-image">
+    <div class="bg-root" id="bgRoot"></div>
+    <!-- Botão que leva à página de compra -->
+    <a href="compra.html" class="buy-button">COMPRAR</a>
+  </div>
+
+  <script>
+    const candidates = ['background.jpg','background.png'];
+    const bgRoot = document.getElementById('bgRoot');
+    const app = document.getElementById('app');
+
+    function tryLoad(idx){
+      if(idx >= candidates.length){
+        app.classList.add('no-image');
+        return;
+      }
+      const src = candidates[idx];
+      const img = new Image();
+      img.onload = function(){
+        app.classList.remove('no-image');
+        bgRoot.style.setProperty('--bg-image', `url('${src}')`);
+      };
+      img.onerror = function(){
+        tryLoad(idx+1);
+      };
+      img.src = src;
+    }
+
+    tryLoad(0);
+  </script>
+</body>
+</html>
